@@ -287,6 +287,95 @@ body{display:flex;flex-direction:column;height:100vh}
 .existing-yc .pts{color:#f59e0b;font-weight:900}
 .del-btn{background:transparent;border:none;color:var(--muted);font-size:14px;cursor:pointer;float:right}
 
+/* ── Volcado de la zona por QR ──────────────────────────────────────────── */
+.volc{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100001;background:rgba(0,0,0,.92);
+  display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px}
+.volc-caja{background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:16px;max-width:380px;width:100%;text-align:center}
+.volc-tit{font-size:15px;font-weight:900;letter-spacing:1px}
+.volc-sub{font-size:12px;color:var(--muted);margin:4px 0 12px}
+/* Fondo blanco siempre: lo lee una camara, no una persona. */
+/* 18 px de margen blanco, no 12: el formato pide una zona en silencio de
+   cuatro módulos alrededor, y con un código de ~65 módulos a 300 px eso
+   son 18. Con 12 px lee casi siempre, que es la peor de las opciones. */
+.volc-qr{background:#fff;padding:18px;border-radius:10px;display:inline-block;min-height:60px}
+.volc-qr img,.volc-qr canvas{display:block}
+.volc-vacio{color:#000;font-size:13px;padding:24px 10px}
+.volc-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px}
+.volc-nav button{background:var(--accent);color:#000;border:none;border-radius:10px;
+  width:58px;height:42px;font-size:18px;font-weight:900;cursor:pointer}
+.volc-nav div{font-size:15px;font-weight:900;min-width:58px}
+.volc-pie{font-size:12px;margin-top:10px;line-height:1.5}
+.volc-av{margin-top:10px;padding:9px;border-radius:8px;font-size:12px;font-weight:700;
+  background:rgba(245,158,11,.16);border:1px solid #f59e0b;color:#f59e0b;line-height:1.45}
+.volc-nota{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
+.volc-det{margin-top:10px;text-align:left;font-size:11px;color:var(--muted)}
+.volc-txt{font-family:monospace;font-size:9px;word-break:break-all;margin-top:6px;
+  max-height:130px;overflow-y:auto;color:var(--text)}
+.volc-cerrar{margin-top:14px;width:100%;padding:12px;border:none;border-radius:10px;
+  background:var(--border);color:var(--text);font-weight:800;font-size:14px;cursor:pointer}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   MODO SALIDA (zona 0): la pantalla de la línea de salida.
+   Todo cuelga de #vistaSalida a propósito: así ni una regla de aquí puede
+   tocarle nada a la pantalla de puntuar, que es la que usan siete jueces en
+   carrera. Los colores se mapean a los del resto de la app para que el tema
+   claro/oscuro funcione solo.
+   ══════════════════════════════════════════════════════════════════════ */
+#vistaSalida{--sf:var(--bg2);--sf2:var(--bg3);--bd:var(--border);--tx:var(--text);
+  --mu:var(--muted);--ac:var(--accent);--ok:#22c55e;--dg:#ef4444;--av:#f97316;--az:#3b82f6;
+  padding:12px;display:grid;gap:12px}
+[data-theme="light"] #vistaSalida{--ok:#15803d;--dg:#b91c1c;--av:#c2410c;--az:#1d4ed8}
+#vistaSalida .card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}
+#vistaSalida .tit{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--mu);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+#vistaSalida .tit .n{background:var(--sf2);border-radius:20px;padding:1px 8px;font-size:11px;color:var(--tx)}
+#vistaSalida .reloj{font-family:ui-monospace,"Courier New",monospace;font-size:20px;font-weight:800;
+  color:var(--ac);letter-spacing:1px;text-align:center}
+#vistaSalida .relojpie{font-size:10.5px;color:var(--mu);text-align:center;letter-spacing:1px;margin-top:2px}
+/* El grupo que sale ahora: lo único que se mira con prisa */
+#vistaSalida .ahora{border:2px solid var(--ac);
+  background:linear-gradient(180deg,rgba(245,158,11,.10),transparent)}
+#vistaSalida .cuenta{font-family:ui-monospace,monospace;font-size:34px;font-weight:800;line-height:1;
+  color:var(--ac);text-align:center;padding:2px 0 10px}
+#vistaSalida .cuenta.ya{color:var(--dg)}
+#vistaSalida .cuenta small{display:block;font-family:system-ui,sans-serif;font-size:11px;
+  font-weight:700;letter-spacing:2px;color:var(--mu);margin-top:5px}
+#vistaSalida .pil{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);
+  border-radius:12px;background:var(--sf2);margin-bottom:8px}
+#vistaSalida .pil:last-child{margin-bottom:0}
+#vistaSalida .dor{font-family:ui-monospace,monospace;font-size:28px;font-weight:800;color:var(--ac);
+  min-width:62px;text-align:center;line-height:1}
+#vistaSalida .ident{flex:1;min-width:0}
+#vistaSalida .nom{font-weight:700;font-size:15px;line-height:1.2;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+#vistaSalida .sub{font-size:11.5px;color:var(--mu);margin-top:2px}
+#vistaSalida .zon{display:inline-block;background:var(--az);color:#fff;border-radius:6px;
+  padding:0 6px;font-size:11px;font-weight:800;margin-left:4px}
+#vistaSalida .bsal{background:var(--ok);color:#fff;border:none;border-radius:12px;padding:14px 16px;
+  font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer;min-width:104px;min-height:52px}
+#vistaSalida .bsal:active{filter:brightness(.9)}
+#vistaSalida .bund{background:none;border:1px solid var(--bd);color:var(--mu);border-radius:9px;
+  padding:7px 10px;font-size:12px;cursor:pointer}
+#vistaSalida .tarde{border-color:var(--av);background:rgba(249,115,22,.10)}
+#vistaSalida .tarde .dor{color:var(--av)}
+#vistaSalida .mins{font-size:12px;font-weight:800;color:var(--av)}
+#vistaSalida .fila{display:flex;align-items:center;gap:9px;padding:8px 2px;
+  border-bottom:1px solid var(--bd);font-size:14px}
+#vistaSalida .fila:last-child{border-bottom:none}
+#vistaSalida .fh{font-family:ui-monospace,monospace;font-weight:800;min-width:50px;color:var(--mu)}
+#vistaSalida .fd{font-family:ui-monospace,monospace;font-weight:800;min-width:40px;color:var(--ac)}
+#vistaSalida .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vistaSalida .est{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
+#vistaSalida .est.ok{background:rgba(34,197,94,.16);color:var(--ok)}
+#vistaSalida .est.esp{background:var(--sf2);color:var(--mu)}
+#vistaSalida .est.no{background:rgba(239,68,68,.16);color:var(--dg)}
+#vistaSalida .buscar{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;
+  color:var(--tx);padding:10px 12px;font-size:15px;margin-bottom:8px}
+#vistaSalida .vacio{color:var(--mu);font-size:13px;text-align:center;padding:14px 4px}
+#vistaSalida .oculto{display:none !important}
+.zbtn.salida{font-size:13px;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -298,6 +387,7 @@ body{display:flex;flex-direction:column;height:100vh}
   </div>
   <div style="display:flex;align-items:center;gap:10px">
     <button onclick="window.judgeLogout()" title="Cambiar de zona" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;font-size:14px;cursor:pointer">⇄</button>
+    <button onclick="window.abreVolcado()" title="Volcar la zona a la mesa por QR" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;font-size:15px;cursor:pointer">📷</button>
     <button id="themeBtn" onclick="toggleTheme()" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;font-size:16px;cursor:pointer">🌙</button>
     <div class="hdr-status" id="hdrStatus" title="Estado de conexión"></div>
   </div>
@@ -318,6 +408,35 @@ body{display:flex;flex-direction:column;height:100vh}
   </div>
 </div>
 
+<!-- La pantalla de la línea de salida. Vive fuera de .main porque sustituye a
+     la lista de pilotos entera, no se mete dentro. -->
+<div id="vistaSalida" style="display:none">
+  <div class="card">
+    <div class="reloj" id="salReloj">--:--:--</div>
+    <div class="relojpie">LA HORA QUE SE GUARDA ES LA DE ESTE MÓVIL</div>
+  </div>
+  <div class="card ahora" id="salAhora">
+    <div class="tit">Saliendo ahora <span class="n" id="salHora">--:--</span></div>
+    <div class="cuenta" id="salCuenta">--<small>PARA SU HORA</small></div>
+    <div id="salLista"></div>
+  </div>
+  <div class="card oculto" id="salTardeCard">
+    <div class="tit" style="color:var(--av)">Pendientes · se les penaliza el retraso
+      <span class="n" id="salNTarde">0</span></div>
+    <div id="salListaTarde"></div>
+  </div>
+  <div class="card">
+    <div class="tit">Siguientes · para ir llamándolos <span class="n" id="salNProx">0</span></div>
+    <div id="salListaProx"></div>
+  </div>
+  <div class="card">
+    <div class="tit">Todos <span class="n" id="salNTodos">0</span></div>
+    <input class="buscar" id="salBusca" placeholder="Busca por dorsal o nombre"
+           oninput="window.pintaSalidas()" autocomplete="off">
+    <div id="salListaTodos"></div>
+  </div>
+</div>
+
 <!-- Pantalla de acceso -->
 <div class="login" id="loginScreen">
   <h1>JUEZ DE ZONA</h1>
@@ -335,9 +454,34 @@ body{display:flex;flex-direction:column;height:100vh}
     </div>
     <div class="err" id="loginErr"></div>
     <div style="font-size:10px;color:var(--muted);text-align:center;letter-spacing:1px">
-      versión 2026.10.06.1
+      versión 2026.12.13.1
     </div>
     <button id="loginBtn" onclick="window.doLogin()" disabled>ENTRAR</button>
+  </div>
+</div>
+
+<!-- Volcado de la zona por QR (zona sin cobertura) -->
+<div class="volc" id="volcadoScreen" style="display:none">
+  <div class="volc-caja">
+    <div class="volc-tit">VOLCAR LA ZONA <span id="volcZona"></span></div>
+    <div class="volc-sub">Que la mesa lea este código con la cámara</div>
+    <div class="volc-qr" id="volcQR"></div>
+    <div class="volc-nav" id="volcNav" style="display:none">
+      <button onclick="window.volcPasa(-1)">◀</button>
+      <div id="volcCuenta">1 / 1</div>
+      <button onclick="window.volcPasa(1)">▶</button>
+    </div>
+    <div class="volc-pie" id="volcPie"></div>
+    <div class="volc-av" id="volcAviso" style="display:none"></div>
+    <div class="volc-nota">
+      Solo lleva lo que ha puntuado esta zona. Leerlo dos veces no hace daño.<br>
+      Hazle una foto: así la zona queda guardada aunque se muera el móvil.
+    </div>
+    <details class="volc-det">
+      <summary>El código en texto (por si falla la cámara)</summary>
+      <div class="volc-txt" id="volcTexto"></div>
+    </details>
+    <button class="volc-cerrar" onclick="window.cierraVolcado()">CERRAR</button>
   </div>
 </div>
 
@@ -365,6 +509,21 @@ body{display:flex;flex-direction:column;height:100vh}
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(function () {});
 }
+</script>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     GENERADOR DE QR (qrcodejs, MIT — davidshimjs), el mismo fichero que usa el
+     cronometro en libs/qrcode.min.js.
+     Va EMBEBIDO, no como ./libs/qrcode.min.js, a proposito: la app de jueces
+     se guarda entera en la cache del service worker y un fichero aparte habria
+     que anadirlo tambien a su lista de ARMAZON. Ese fichero ya se confundio una
+     vez (el sw.js de la web publica copiado encima del de jueces, 6 oct) y el
+     dia que falte, el volcado de la zona no existe justo en la zona sin
+     cobertura. Embebido no se puede quedar fuera.
+     Script clasico, antes del modulo: igual que el registro del service worker.
+     ══════════════════════════════════════════════════════════════════════ -->
+<script>
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
 </script>
 
 <!-- Firebase SDK -->
@@ -405,6 +564,18 @@ let raceInfo           = {};   // info publicada por la mesa (nombre, zonas…)
 let pilots             = [];   // lista de pilotos
 let pilotScores        = {};   // { dorsal: { V1, V2, V3 } } solo de esta zona
 let pilotScoreTs       = {};   // { dorsal: { V1: ts, ... } } cuando se puntuo cada una
+// De donde sale cada casilla: 'judge' (la puntuo un juez y ya esta en Firebase),
+// 'cola' (la puntuo ESTE movil y no ha salido todavia) o 'mesa' (la tecleo la
+// mesa de la tarjeta de papel; la manda a Firebase con source 'manual' para que
+// el juez la vea). Hace falta distinguirlas: al volcar la zona por QR solo se
+// devuelve lo que es del juez. Si se devolviera lo de la mesa, el informe de
+// discrepancias diria «coincidieron mesa y juez» en casillas que el juez no
+// puntuo nunca.
+let pilotScoreSrc      = {};   // { dorsal: { V1: 'judge'|'cola'|'mesa' } }
+// Un 5 que sale de la cuenta atras de la zona no es lo mismo que un 5 puesto
+// por el juez, y en una reclamacion la diferencia importa. Viaja con la
+// puntuacion ('motivo') y tiene que sobrevivir al volcado por QR.
+let pilotScoreMot      = {};   // { dorsal: { V1: 'tiempo' } }
 let pilotYellowCards   = {};   // { dorsal: tarjeta }
 let pilotObservations  = {};   // { dorsal: observacion }
 let pilotStatus        = {};   // { dorsal: 'dnf' | 'dsq' | 'dns' } — lo manda la mesa
@@ -469,7 +640,7 @@ window.judgeLogout = function(){
 
 let racePassword = null;
 let numZonesCfg  = 7;
-let selectedZone = null;
+let selectedZone = null;   // 0 = línea de salida; ojo con los `if (!zone)`
 
 // ── Copia local de la carrera ──────────────────────────────────────────────
 // Permite entrar y puntuar aunque el juez llegue a su zona ya sin cobertura.
@@ -527,26 +698,11 @@ async function initLogin() {
       racePassword = null;   // no hay nada legible que comparar
     }
 
-    // Pintar botones de zona
-    const grid = document.getElementById('zoneGrid');
-    grid.innerHTML = '';
-    for (let z = 1; z <= numZonesCfg; z++) {
-      const b = document.createElement('button');
-      b.className = 'zbtn'; b.textContent = z;
-      b.onclick = () => {
-        selectedZone = z;
-        document.querySelectorAll('.zbtn').forEach(x => x.classList.remove('sel'));
-        b.classList.add('sel');
-        document.getElementById('pickedZone').textContent = 'Vas a puntuar la ZONA ' + z;
-        document.getElementById('loginBtn').disabled = false;
-        document.getElementById('loginPass').focus();
-      };
-      grid.appendChild(b);
-    }
+    pintaZonas(numZonesCfg, true);
 
     // Sesion guardada: entrar directo
     const s = loadSession();
-    if (s && s.raceId === raceId && s.zone) {
+    if (s && s.raceId === raceId && s.zone != null) {
       selectedZone = s.zone;
       token = s.token || tokenGuardado(raceId);   // sin esto la 1a puntuacion iria sin token
       enterAsJudge(s.zone, true);
@@ -561,22 +717,9 @@ async function initLogin() {
       numZonesCfg   = cache.numZones || 7;
       document.getElementById('loginRace').textContent =
         (cache.raceName || 'Carrera') + ' · sin conexión';
-      const grid = document.getElementById('zoneGrid');
-      grid.innerHTML = '';
-      for (let z = 1; z <= numZonesCfg; z++) {
-        const b = document.createElement('button');
-        b.className = 'zbtn'; b.textContent = z;
-        b.onclick = () => {
-          selectedZone = z;
-          document.querySelectorAll('.zbtn').forEach(x => x.classList.remove('sel'));
-          b.classList.add('sel');
-          document.getElementById('pickedZone').textContent = 'Vas a puntuar la ZONA ' + z;
-          document.getElementById('loginBtn').disabled = false;
-        };
-        grid.appendChild(b);
-      }
+      pintaZonas(numZonesCfg, false);
       const s = loadSession();
-      if (s && s.raceId === raceId && s.zone) {
+      if (s && s.raceId === raceId && s.zone != null) {
         selectedZone = s.zone;
         token = s.token || tokenGuardado(raceId);
         enterAsJudge(s.zone, true);
@@ -586,6 +729,38 @@ async function initLogin() {
     errEl.textContent = 'No se puede conectar y no hay datos guardados en este móvil.';
     console.error(e);
   }
+}
+
+// ── Los botones de zona, y la SALIDA ─────────────────────────────────────
+// Esto estaba escrito dos veces, igual, para el caso con red y el caso con la
+// copia local. Ahora una sola vez — y con un botón más: la línea de salida es
+// la ZONA 0. No es un capricho de numeración: así entra por la misma puerta
+// que los jueces (mismo enlace, misma contraseña, misma hoja con el QR), sale
+// en el semáforo de la mesa como una zona más, y usa la misma cola y el mismo
+// service worker, que es lo que la hacía frágil estando aparte.
+function pintaZonas(nz, conFoco) {
+  const grid = document.getElementById('zoneGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const elige = (z, b) => {
+    selectedZone = z;
+    document.querySelectorAll('.zbtn').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel');
+    document.getElementById('pickedZone').textContent = z === 0
+      ? 'Vas a DAR LAS SALIDAS' : 'Vas a puntuar la ZONA ' + z;
+    document.getElementById('loginBtn').disabled = false;
+    if (conFoco) document.getElementById('loginPass').focus();
+  };
+  for (let z = 1; z <= nz; z++) {
+    const b = document.createElement('button');
+    b.className = 'zbtn'; b.textContent = z;
+    b.onclick = () => elige(z, b);
+    grid.appendChild(b);
+  }
+  const bs = document.createElement('button');
+  bs.className = 'zbtn salida'; bs.textContent = '🏁 SALIDA';
+  bs.onclick = () => elige(0, bs);
+  grid.appendChild(bs);
 }
 
 window.togglePass = function(show) {
@@ -598,7 +773,9 @@ window.doLogin = async function() {
   const btn   = document.getElementById('loginBtn');
   const pass  = (document.getElementById('loginPass').value || '').trim();
   errEl.textContent = '';
-  if (!selectedZone) { errEl.textContent = 'Elige una zona'; return; }
+  if (selectedZone === null || selectedZone === undefined) {
+    errEl.textContent = 'Elige una zona'; return;
+  }
 
   if (authMode === 'legacy') {
     // Comprobacion local de siempre, contra el nodo legible.
@@ -647,7 +824,7 @@ async function enterAsJudge(z, fromSession) {
     if (pres && pres.deviceId && pres.deviceId !== deviceId &&
         (Date.now() - (pres.lastSeen || 0)) < FRESH) {
       const ok = confirm(
-        `⚠ Ya hay otro teléfono registrado en la ZONA ${z}.\n\n` +
+        `⚠ Ya hay otro teléfono registrado en ${z === 0 ? 'la LÍNEA DE SALIDA' : 'la ZONA ' + z}.\n\n` +
         `Última señal: hace ${Math.round((Date.now()-(pres.lastSeen||0))/1000)} s.\n\n` +
         `Si te has equivocado de zona, pulsa Cancelar y elige otra.\n` +
         `Si vas a relevar a ese juez, pulsa Aceptar.`
@@ -661,11 +838,28 @@ async function enterAsJudge(z, fromSession) {
   guardarToken(raceId, token);
   saveSession({ raceId, zone, token, ts: Date.now() });
   document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('hdrZone').textContent = zone;
-  trace('Entrando en zona ' + zone + ' · carrera ' + raceId);
+  document.getElementById('hdrZone').textContent = zone === 0 ? 'SALIDA' : zone;
+  if (zone === 0) {
+    // La línea de salida: otra pantalla y otros datos, pero la misma casa
+    // (presencia, cola, service worker, barra de conexión y tema).
+    const t = document.querySelector('.hdr-title');
+    if (t) t.innerHTML = 'LÍNEA DE <span class="hdr-zone" id="hdrZone">SALIDA</span>';
+    const m = document.querySelector('.main');
+    if (m) m.style.display = 'none';
+    const bv = document.querySelector('button[title^="Volcar"]');
+    if (bv) bv.style.display = 'none';          // no hay zona que volcar
+    const h = document.getElementById('history');
+    if (h) h.style.display = 'none';
+    document.getElementById('vistaSalida').style.display = 'grid';
+  }
+  trace('Entrando en ' + (zone === 0 ? 'la línea de salida' : 'zona ' + zone) +
+        ' · carrera ' + raceId);
   try { startPresence(); trace('Presencia enviada'); }
   catch(e) { trace('Fallo al enviar presencia: ' + e.message, true); }
-  try { setupListeners(); trace('Escuchando datos de la carrera…'); }
+  try {
+    if (zone === 0) { escuchaSalidas(); trace('Escuchando el orden de salida…'); }
+    else { setupListeners(); trace('Escuchando datos de la carrera…'); }
+  }
   catch(e) {
     trace('Fallo al conectar con los datos: ' + e.message, true);
     showLoadProblem('No se ha podido abrir la conexión', e.message);
@@ -739,6 +933,68 @@ function showLoadProblem(title, detail) {
     </div>`;
 }
 
+// ── Las puntuaciones de ESTA zona, de sus tres procedencias ───────────────
+//
+// Antes esto se hacia en dos sitios (la copia local y el snapshot) y en los
+// dos se leia SOLO lo que hay en Firebase. Lo que este movil tenia en la cola
+// sin enviar no se mezclaba, asi que el juez sin cobertura veia sus propias
+// casillas vacias: la cuenta de «faltan pilotos» mentia, el aviso de doble
+// puntuacion no podia saltar —lee esta misma tabla— y al volcar la zona no
+// habria nada que volcar justo el dia que hace falta.
+//
+// La cola manda sobre lo de Firebase: es mas nueva por definicion.
+let _ultimosScores = {};      // lo ultimo que se recibio de Firebase (o la copia)
+
+function _reconstruyePuntuaciones(scores) {
+  _ultimosScores = scores || {};
+  pilotScores = {}; pilotScoreTs = {}; pilotScoreSrc = {}; pilotScoreMot = {};
+  function pon(dorsal, lap, score, ts, src, mot) {
+    if (!pilotScores[dorsal]) {
+      pilotScores[dorsal] = {}; pilotScoreTs[dorsal] = {};
+      pilotScoreSrc[dorsal] = {}; pilotScoreMot[dorsal] = {};
+    }
+    if (score === null || score === undefined) {
+      delete pilotScores[dorsal]['V' + lap];
+      delete pilotScoreTs[dorsal]['V' + lap];
+      delete pilotScoreSrc[dorsal]['V' + lap];
+      delete pilotScoreMot[dorsal]['V' + lap];
+      return;
+    }
+    pilotScores[dorsal]['V' + lap]   = score;
+    pilotScoreTs[dorsal]['V' + lap]  = ts || 0;
+    pilotScoreSrc[dorsal]['V' + lap] = src;
+    if (mot) pilotScoreMot[dorsal]['V' + lap] = mot;
+  }
+  Object.keys(scores || {}).forEach(function (key) {
+    const m = String(key).match(/^dorsal_(\d+)_zone_(\d+)_lap_(\d+)$/);
+    if (!m) return;
+    if (parseInt(m[2], 10) !== zone) return;         // solo scores de esta zona
+    const sc = scores[key];
+    if (!sc || sc.deleted === true) return;          // marca de borrado
+    pon(parseInt(m[1], 10), m[3], sc.score, sc.ts,
+        sc.source === 'judge' ? 'judge' : 'mesa', sc.motivo);
+  });
+  getOfflineQueue().forEach(function (it) {
+    const m = String(_rutaDe(it)).match(/^scores\/dorsal_(\d+)_zone_(\d+)_lap_(\d+)$/);
+    if (!m) return;
+    if (parseInt(m[2], 10) !== zone) return;
+    const borra = it.op === 'remove' || !it.payload || it.payload.deleted === true;
+    pon(parseInt(m[1], 10), m[3], borra ? null : it.payload.score,
+        (it.payload && it.payload.ts) || it.t0, 'cola',
+        it.payload && it.payload.motivo);
+  });
+}
+
+// Cuando cambia la cola cambia lo que el juez tiene que ver en su lista, aunque
+// no haya llegado ningun snapshot nuevo: sin esto, puntuar sin cobertura no
+// pintaba nada y la casilla seguia pareciendo vacia.
+function _repintaPorLaCola() {
+  if (zone === 0) { if (typeof pintaSalidas === 'function') pintaSalidas(); return; }
+  if (!document.getElementById('pilotList')) return;
+  _reconstruyePuntuaciones(_ultimosScores);
+  renderPilots();
+}
+
 function setupListeners() {
   // Referencias que dependen de la carrera y la zona ya elegidas
   const statusEl = document.getElementById('hdrStatus');
@@ -756,18 +1012,7 @@ function setupListeners() {
                    zoneTimeLimitSec: cache.zoneTimeLimitSec || 120 };
       pilots   = cache.pilots;
       pilotStatus = cache.pilotStatus || {};
-      pilotScores = {}; pilotScoreTs = {};
-      Object.entries(cache.scores || {}).forEach(([key, sc]) => {
-        const m = key.match(/^dorsal_(\d+)_zone_(\d+)_lap_(\d+)$/);
-        if (!m) return;
-        if (parseInt(m[2]) !== zone) return;
-        if (!sc || sc.deleted === true) return;   // marca de borrado
-        const dorsal = parseInt(m[1]);
-        if (!pilotScores[dorsal]) pilotScores[dorsal] = {};
-        if (!pilotScoreTs[dorsal]) pilotScoreTs[dorsal] = {};
-        pilotScores[dorsal]['V' + m[3]] = sc.score;
-        pilotScoreTs[dorsal]['V' + m[3]] = sc.ts || 0;
-      });
+      _reconstruyePuntuaciones(cache.scores);
       document.getElementById('hdrRace').textContent = (cache.raceName || '—');
       markUsingCache(cache);
       renderPilots();
@@ -793,7 +1038,6 @@ function setupListeners() {
     }
     raceInfo = d.info || {};
     pilots = d.pilots ? Object.values(d.pilots) : [];
-    pilotScores = {}; pilotScoreTs = {};
     // Retirados / descalificados / no salidos, publicados por la mesa en
     // races/{raceId}/pilot_status como { d12: 'dnf' }. Si no hay nadie, el
     // nodo no existe y aquí queda un objeto vacío.
@@ -805,24 +1049,9 @@ function setupListeners() {
       });
     }
 
-    // Reconstruir pilotScores leyendo los scores globales escritos por cualquier zona
-    // y también los scores escritos por el cronómetro principal
-    if (d.scores) {
-      Object.entries(d.scores).forEach(([key, sc]) => {
-        // key = "dorsal_<N>_zone_<Z>_lap_<L>"
-        const m = key.match(/^dorsal_(\d+)_zone_(\d+)_lap_(\d+)$/);
-        if (!m) return;
-        const dorsal = parseInt(m[1]);
-        const z = parseInt(m[2]);
-        const l = parseInt(m[3]);
-        if (z !== zone) return; // solo scores de esta zona
-        if (!sc || sc.deleted === true) return;   // marca de borrado
-        if (!pilotScores[dorsal]) pilotScores[dorsal] = {};
-        if (!pilotScoreTs[dorsal]) pilotScoreTs[dorsal] = {};
-        pilotScores[dorsal]['V' + l] = sc.score;
-        pilotScoreTs[dorsal]['V' + l] = sc.ts || 0;
-      });
-    }
+    // Las puntuaciones de esta zona: lo de Firebase (del juez o tecleado por la
+    // mesa) con la cola de este movil por encima. Ver _reconstruyePuntuaciones.
+    _reconstruyePuntuaciones(d.scores);
 
     // Tarjetas amarillas de esta zona
     pilotYellowCards = {};
@@ -1525,20 +1754,48 @@ function _encola(ruta, payload, que, op) {
   // estaba en cola, se conserva el t0 original: lo que importa no es cuando se
   // escribio el ultimo valor, sino cuanto lleva la mesa a ciegas.
   const t0 = (existing >= 0 && q[existing].t0) ? q[existing].t0 : Date.now();
+  // `rid` = a que carrera pertenece esto. La clave de la cola en localStorage
+  // es la misma para todas las carreras (se llama '..._NaN' porque la zona
+  // todavia no esta elegida cuando se calcula), asi que algo que quedara sin
+  // enviar al acabar una carrera se escribiria en la SIGUIENTE, con el dorsal y
+  // la vuelta de la anterior. Sellando la carrera, cada cosa va a la suya.
   const entry = { key: ruta, ruta: ruta, op: op || 'set', payload: payload,
-                  que: que || 'puntuaci\u00f3n', tries: 0, t0: t0 };
+                  que: que || 'puntuaci\u00f3n', tries: 0, t0: t0, rid: raceId };
   if (existing >= 0) q[existing] = entry; else q.push(entry);
   setOfflineQueue(q);
+  _repintaPorLaCola();
   return q.length;
+}
+
+// Mandarlo ya y, si no sale, a la cola. Es lo que hace `submitScore` con las
+// puntuaciones, escrito una vez para todo lo demás que se manda igual.
+async function _enviaOEncola(ruta, payload, que) {
+  try {
+    await set(ref(db, `races/${raceId}/` + ruta), payload);
+    showToast('✓ ' + que);
+    return true;
+  } catch (e) {
+    const n = _encola(ruta, payload, que);
+    showToast('📥 Sin enviar todavía (' + n + ' pendiente' + (n === 1 ? '' : 's') + ')', 'err');
+    console.warn('encolado ' + ruta + ':', e);
+    return false;
+  }
 }
 
 // Como llamar a lo que hay en la cola cuando se le habla al juez. Si solo hay
 // puntuaciones se dice "puntuaciones"; en cuanto hay algo mas, "cambios".
 function colaQue() {
   const q = getOfflineQueue();
-  for (let k = 0; k < q.length; k++)
-    if (_rutaDe(q[k]).indexOf('scores/') !== 0) return 'cambio(s)';
-  return 'puntuaci\u00f3n(es)';
+  let soloSalidas = q.length > 0, hayOtras = false;
+  for (let k = 0; k < q.length; k++) {
+    const r = _rutaDe(q[k]);
+    if (r.indexOf('salidas/') !== 0) soloSalidas = false;
+    if (r.indexOf('scores/') !== 0) hayOtras = true;
+  }
+  // En la línea de salida no se puntúa nada, así que «puntuaciones» o
+  // «cambios» ahí no dicen nada. Se llama a las cosas por su nombre.
+  if (soloSalidas) return 'salida(s)';
+  return hayOtras ? 'cambio(s)' : 'puntuaci\u00f3n(es)';
 }
 
 // Un borrado que no sale tambien se encola. Segun el modo, se reenvia como
@@ -1627,9 +1884,34 @@ window.submitScore = async function(dorsal, lap, score, motivo) {
 // minutos. Esperar no es rendirse.
 const COLA_ESPERA_MAX_MS = 120000;
 
-async function flushOfflineQueue() {
+// OJO con la cola y el tiempo que se tarda en vaciarla. Esta funcion lee la
+// cola, se pasa un buen rato esperando a la red —una escritura por elemento, y
+// cada una puede tardar segundos en fallar— y al final la guarda de vuelta. Lo
+// que el juez puntuara MIENTRAS TANTO se encolaba y luego lo pisaba este
+// guardado, que escribia una lista calculada sobre la foto de antes.
+//
+// Se perdia en silencio: ni aviso, ni reintento, ni rastro. Lo encontro el
+// banco del volcado por QR, contando lo que llegaba (29 puestas, 27 en la
+// cola). Es la mejor explicacion que tenemos para las cuatro casillas de la
+// zona 7 de Muelas del Pan que no aparecieron ni en el acta ni en Firebase.
+//
+// Ahora, al terminar, se vuelve a LEER la cola y se conserva todo lo que no
+// formaba parte de esta tanda, o lo que se haya reescrito mientras.
+// `ya` = reintentar ahora mismo, sin respetar la espera entre intentos.
+//
+// La espera creciente (5 s, 10 s, 20 s… hasta dos minutos) está para no
+// machacar a un servidor que está rechazando. Pero que vuelva la cobertura, o
+// que la app vuelva a primer plano, es información NUEVA: ya no es el mismo
+// intento repetido a ciegas. Sin esto, al recuperar la señal una puntuación
+// podía quedarse esperando su turno hasta dos minutos con la mesa a ciegas.
+async function flushOfflineQueue(ya) {
   const q = getOfflineQueue();
   if (!q.length) return;
+  if (ya === true) { q.forEach(function (x) { x.ultimo = 0; }); setOfflineQueue(q); }
+  const intentado = new Map();
+  q.forEach(function (it) {
+    intentado.set(_rutaDe(it), JSON.stringify([it.op || 'set', it.payload]));
+  });
   const ahora = Date.now();
   const restan = [];
   let enviadas = 0, otros = 0;
@@ -1637,7 +1919,9 @@ async function flushOfflineQueue() {
     const espera = Math.min(COLA_ESPERA_MAX_MS, 5000 * Math.pow(2, Math.min(item.tries || 0, 5)));
     if (item.ultimo && (ahora - item.ultimo) < espera) { restan.push(item); continue; }
     try {
-      const r = ref(db, `races/${raceId}/` + _rutaDe(item));
+      // A su carrera, no a la de ahora. Las entradas de la version anterior no
+      // llevan `rid`: esas van a la de ahora, que es lo que se hacia siempre.
+      const r = ref(db, `races/${item.rid || raceId}/` + _rutaDe(item));
       if (item.op === 'remove') await remove(r); else await set(r, item.payload);
       enviadas++;
       if (_rutaDe(item).indexOf('scores/') !== 0 || item.op === 'remove' ||
@@ -1649,7 +1933,19 @@ async function flushOfflineQueue() {
       restan.push(item);   // nunca se descarta
     }
   }
-  setOfflineQueue(restan);
+  // Lo que haya aparecido en la cola mientras se esperaba a la red: o es de
+  // otra casilla (se encolo despues), o es la misma casilla con otro valor
+  // (el juez la corrigio). En los dos casos manda lo guardado, no lo que
+  // teniamos en la mano.
+  const deMientras = getOfflineQueue().filter(function (x) {
+    const r = _rutaDe(x);
+    if (!intentado.has(r)) return true;
+    return intentado.get(r) !== JSON.stringify([x.op || 'set', x.payload]);
+  });
+  const rutasNuevas = deMientras.map(_rutaDe);
+  setOfflineQueue(deMientras.concat(
+    restan.filter(function (x) { return rutasNuevas.indexOf(_rutaDe(x)) < 0; })));
+  _repintaPorLaCola();
   if (enviadas > 0)
     showToast(otros ? `✓ ${enviadas} cambio(s) enviados`
                     : `✓ ${enviadas} puntuación(es) enviadas`);
@@ -1700,7 +1996,7 @@ let _fbConnected = false;
 onValue(ref(db, '.info/connected'), snap => {
   _fbConnected = snap.val() === true;
   paintConnection();
-  if (_fbConnected) flushOfflineQueue();
+  if (_fbConnected) flushOfflineQueue(true);   // ha vuelto la señal: ahora
 });
 window.addEventListener('online',  paintConnection);
 window.addEventListener('offline', paintConnection);
@@ -1740,10 +2036,10 @@ function paintConnection() {
   }
 }
 
-setInterval(flushOfflineQueue, 5000);
+setInterval(function () { flushOfflineQueue(); }, 5000);
 setInterval(updateQueueBadge, 2000);
 setInterval(paintConnection, 2000);
-window.addEventListener('online', flushOfflineQueue);
+window.addEventListener('online', function () { flushOfflineQueue(true); });
 flushOfflineQueue(); // intentar al cargar
 paintConnection();
 updateQueueBadge();
@@ -1752,7 +2048,7 @@ updateQueueBadge();
 // navegador frena los temporizadores y la cola puede llevar minutos parada.
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState !== 'visible') return;
-  flushOfflineQueue();
+  flushOfflineQueue(true);
   updateQueueBadge();
   paintConnection();
 });
@@ -1828,11 +2124,451 @@ function showToast(msg, type) {
   setTimeout(() => t.remove(), 2000);
 }
 
+// ══════════════════════════════════════════════════════════════════════════
+// VOLCAR LA ZONA POR QR
+//
+// Para la zona que no tiene cobertura. El movil del juez ensena un codigo con
+// todo lo que ha puntuado y la mesa lo lee con una camara. Lo lleva quien baje
+// —un piloto que acaba de pasar, el propio juez, quien sea—, y sirve tambien de
+// copia de seguridad: el juez puede fotografiar su propia pantalla y entonces
+// la zona existe en dos sitios aunque el telefono se muera.
+//
+// Por que QR y no NFC: en Web NFC no existe el modo entre dos moviles. La
+// documentacion de Chrome lo dice con todas las letras —«Peer-to-Peer
+// communication mode and Host-based Card Emulation (HCE) are not supported»—,
+// asi que un movil no puede hacerse pasar por una etiqueta. Quedaria escribir
+// una etiqueta fisica y llevarla, que es lo mismo pero con algo que se pierde.
+//
+// Tres decisiones que importan:
+//
+//  1. Es una FOTO COMPLETA de la zona, no lo que falta por enviar. Da igual
+//     cuantas veces se lea y en que orden: cada lectura deja la zona como
+//     esta. Si un viaje se pierde, el siguiente lo lleva todo otra vez.
+//  2. Solo va lo que es del JUEZ (origen 'judge' o 'cola'). La mesa tambien
+//     escribe en ese nodo lo que teclea de la tarjeta (source 'manual') y el
+//     movil lo recibe; devolverselo firmado como del juez haria que el informe
+//     de discrepancias dijera «coincidieron mesa y juez» en casillas que el
+//     juez no puntuo nunca.
+//  3. Cada parte lleva su hora por puntuacion, en segundos del dia. Sin eso,
+//     en el registro todas las puntuaciones de la zona aparecerian a la misma
+//     hora —la del volcado—, que es mentira y es justo lo que hizo falta leer
+//     para entender la zona 7 de Muelas del Pan.
+// ══════════════════════════════════════════════════════════════════════════
+const VOLC_MAGIA = 'TRZ1';
+// Cuanto cabe en cada QR. No es el maximo que admite el formato: es cuanto se
+// puede leer DE VERDAD con una camara apuntando a la pantalla de un movil. Con
+// 250 caracteres el codigo sale de unos 65 modulos, que a 300 px de ancho deja
+// cuadros gordos; a 700 se pone en 101 modulos y una webcam mediocre a medio
+// metro ya no lo saca. Mas partes y que cada una entre a la primera.
+const VOLC_MAX   = 250;
+
+function _b36(n) { return Math.max(0, Math.round(n)).toString(36).toUpperCase(); }
+
+// Huella de la carrera: 32 bits estilo FNV-1a. No va el raceId entero porque
+// no hace falta y alarga el codigo; con esto la mesa reconoce un QR de otra
+// carrera, que es para lo que sirve.
+function _volcHuella(txt) {
+  let h = 0x811c9dc5;
+  const s = String(txt || '');
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+  return _b36(h);
+}
+
+function _volcSegDia(ts) {
+  const d = new Date(ts || Date.now());
+  return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+}
+
+// Digito de control. El QR ya trae su propia correccion de errores; esto es
+// para el camino de emergencia: el codigo dictado o teclead  a mano.
+function _volcChk(txt) {
+  let s = 0;
+  for (let i = 0; i < txt.length; i++) s = (s + txt.charCodeAt(i) * (i + 1)) % 46656;
+  return _b36(s);
+}
+
+function _volcChar(score, mot) {
+  if (score === null || score === undefined) return 'X';   // marca de borrado
+  if (score === 5 && mot === 'tiempo') return 'T';         // el 5 de la cuenta atras
+  return String(score);
+}
+
+// Las partes del volcado: [{ textoQR, n, vueltas, cuantas }]
+function volcadoPartes() {
+  const ent = [];
+  const nl = raceInfo.numLaps || 3;
+  pilots.forEach(function (p) {
+    const d = p.dorsal;
+    for (let l = 1; l <= nl; l++) {
+      const src = (pilotScoreSrc[d] || {})['V' + l];
+      if (src !== 'judge' && src !== 'cola') continue;      // lo de la mesa, no
+      const v = (pilotScores[d] || {})['V' + l];
+      if (v === null || v === undefined) continue;
+      ent.push({ lap: l, txt: d + ':' + l + ':' + _volcChar(v, (pilotScoreMot[d] || {})['V' + l])
+                      + ':' + _b36(_volcSegDia((pilotScoreTs[d] || {})['V' + l])) });
+    }
+  });
+  // Los borrados que este movil no ha podido mandar todavia. Sin esto la mesa
+  // nunca se enteraria de que el juez quito una puntuacion: al borrarse, la
+  // casilla desaparece de la tabla y no habria nada que contar.
+  getOfflineQueue().forEach(function (it) {
+    const m = String(_rutaDe(it)).match(/^scores\/dorsal_(\d+)_zone_(\d+)_lap_(\d+)$/);
+    if (!m || parseInt(m[2], 10) !== zone) return;
+    const borra = it.op === 'remove' || !it.payload || it.payload.deleted === true;
+    if (!borra) return;
+    ent.push({ lap: parseInt(m[3], 10),
+               txt: m[1] + ':' + m[3] + ':X:' + _b36(_volcSegDia(it.t0)) });
+  });
+  ent.sort(function (a, b) { return a.lap - b.lap; });
+
+  const trozos = [];
+  let cur = [], largo = 0;
+  ent.forEach(function (e) {
+    if (cur.length && largo + e.txt.length + 1 > VOLC_MAX) { trozos.push(cur); cur = []; largo = 0; }
+    cur.push(e); largo += e.txt.length + 1;
+  });
+  if (cur.length || !trozos.length) trozos.push(cur);
+
+  const hecho = _b36(Date.now());
+  const huella = _volcHuella(raceId);
+  return trozos.map(function (t, i) {
+    const cuerpo = t.map(function (e) { return e.txt; }).join(',');
+    const vueltas = [];
+    t.forEach(function (e) { if (vueltas.indexOf(e.lap) < 0) vueltas.push(e.lap); });
+    // El dígito de control cubre TODO lo anterior, no sólo las puntuaciones:
+    // un error al teclear el número de zona metería la zona entera en otra.
+    const sinChk = [VOLC_MAGIA, huella, zone, i + 1, trozos.length, hecho, cuerpo].join('*');
+    return {
+      texto: sinChk + '*' + _volcChk(sinChk),
+      i: i + 1, n: trozos.length, cuantas: t.length, vueltas: vueltas
+    };
+  });
+}
+
+let _volcPartes = [], _volcIdx = 0;
+
+window.abreVolcado = function () {
+  _volcPartes = volcadoPartes();
+  _volcIdx = 0;
+  document.getElementById('volcZona').textContent = zone || '';
+  document.getElementById('volcadoScreen').style.display = 'flex';
+  pintaVolcado();
+};
+
+window.cierraVolcado = function () {
+  document.getElementById('volcadoScreen').style.display = 'none';
+  const c = document.getElementById('volcQR');
+  if (c) c.innerHTML = '';
+};
+
+window.volcPasa = function (d) {
+  if (!_volcPartes.length) return;
+  _volcIdx = (_volcIdx + d + _volcPartes.length) % _volcPartes.length;
+  pintaVolcado();
+};
+
+function pintaVolcado() {
+  const parte = _volcPartes[_volcIdx];
+  const cont = document.getElementById('volcQR');
+  cont.innerHTML = '';
+  const total = _volcPartes.reduce(function (a, p) { return a + p.cuantas; }, 0);
+  if (!total) {
+    cont.innerHTML = '<div class="volc-vacio">Todavía no hay nada puntuado en esta zona.</div>';
+    document.getElementById('volcPie').textContent = '';
+    document.getElementById('volcNav').style.display = 'none';
+    document.getElementById('volcTexto').textContent = '';
+    return;
+  }
+  // El QR va siempre sobre blanco, tambien con el tema oscuro: lo que lo lee
+  // es una camara, no una persona.
+  new QRCode(cont, { text: parte.texto, width: 300, height: 300,
+                     colorDark: '#000000', colorLight: '#ffffff',
+                     correctLevel: QRCode.CorrectLevel.M });
+  document.getElementById('volcNav').style.display = _volcPartes.length > 1 ? 'flex' : 'none';
+  document.getElementById('volcCuenta').textContent = parte.i + ' / ' + parte.n;
+  document.getElementById('volcPie').innerHTML =
+    '<b>' + parte.cuantas + ' puntuaciones</b> · vuelta' +
+    (parte.vueltas.length > 1 ? 's ' : ' ') + parte.vueltas.join(' y ') +
+    (parte.n > 1 ? '<br>La mesa tiene que leer las ' + parte.n + ' partes.' : '');
+  document.getElementById('volcTexto').textContent = parte.texto;
+
+  // Lo que NO va en el QR, dicho en claro: una tarjeta amarilla que se quede
+  // en la zona son 10 puntos que no estan en la clasificacion.
+  const q = getOfflineQueue();
+  let tj = 0, obs = 0;
+  q.forEach(function (it) {
+    const r = String(_rutaDe(it));
+    if (r.indexOf('yellow_cards/') === 0) tj++;
+    else if (r.indexOf('observations/') === 0) obs++;
+  });
+  const av = document.getElementById('volcAviso');
+  if (tj || obs) {
+    const partes = [];
+    if (tj) partes.push(tj === 1 ? '1 tarjeta amarilla' : tj + ' tarjetas amarillas');
+    if (obs) partes.push(obs === 1 ? '1 observación' : obs + ' observaciones');
+    av.style.display = 'block';
+    av.innerHTML = '⚠ Esto NO va en el código: ' + partes.join(' y ') +
+                   '. Dilo por radio a la mesa.';
+  } else {
+    av.style.display = 'none';
+  }
+}
+
+
+// ══════════════════════════════════════════════════════════════════════════
+// MODO SALIDA — la línea de salida, que es la «zona 0»
+//
+// Pablo, 13 dic: *«para simplificarlo, ¿podemos marcar la salida como zona 0 y
+// usarla en el mismo repo que la app de los jueces?»*. Sí, y no es sólo tener
+// un fichero menos:
+//
+//   · la línea aparece en el semáforo de la mesa como una zona más, así que si
+//     el móvil se queda sin batería la mesa se entera;
+//   · hereda el service worker, y por tanto aguanta una recarga sin cobertura
+//     —suelta, la app de salidas no lo tenía y se quedaba en blanco—;
+//   · usa ESTA cola, no otra igual. El fallo de la cola que se comía lo que
+//     llegaba mientras se vaciaba estaba escrito dos veces y hubo que
+//     arreglarlo dos veces. Una cola, un arreglo.
+//
+// Lo que se da aquí no son puntuaciones: van a `races/{id}/salidas/d{dorsal}`,
+// con su forma y sus reglas. La «zona 0» es quién eres al entrar, no dónde se
+// guarda.
+// ══════════════════════════════════════════════════════════════════════════
+let _salDatos = null;          // último races_live
+let _salFirma = '';
+
+const _sdos = n => String(n).padStart(2, '0');
+function _sAhora() { return new Date(); }
+function _sHhmmss(d) { return _sdos(d.getHours()) + ':' + _sdos(d.getMinutes()) + ':' + _sdos(d.getSeconds()); }
+function _sMinsDe(hm) {
+  const t = String(hm || '').split(':').map(Number);
+  return (t.length >= 2 && !isNaN(t[0]) && !isNaN(t[1])) ? t[0] * 60 + t[1] : null;
+}
+function _sNowMin() { const d = _sAhora(); return d.getHours() * 60 + d.getMinutes(); }
+function _sEsc(t) {
+  return String(t == null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function _sBonito(n) {
+  return String(n || '').toLowerCase().replace(/(^|[\s,.'-])([a-záéíóúñü])/g,
+    (m, a, b) => a + b.toUpperCase());
+}
+
+// Los datos de la línea no son los del juez: la hora prevista de cada piloto
+// la publica la mesa en races_live, no en races/{id}/pilots.
+function escuchaSalidas() {
+  onValue(ref(db, `races_live/${raceId}`), snap => {
+    _salDatos = snap.val() || null;
+    const h = document.getElementById('hdrRace');
+    if (h) h.textContent = (_salDatos && _salDatos.raceName) || 'Salidas';
+    pintaSalidas();
+  }, e => console.warn('races_live:', e.message));
+}
+
+// ── Lo que este móvil ya ha dado ─────────────────────────────────────────
+// La mesa devuelve las salidas por races_live (actualStart), pero eso tarda:
+// la publicación en vivo va cada 8 s, y si está apagada no vuelve NUNCA. Con
+// mirar sólo la cola no basta — en cuanto la salida se enviaba, la cola se
+// vaciaba y el piloto reaparecía como pendiente, con su botón de SALIÓ. El
+// banco lo pilló dando dos veces la salida al mismo dorsal.
+function _sClaveDadas() { return 'salidas_dadas_' + raceId; }
+function _sDadas() {
+  try { return JSON.parse(localStorage.getItem(_sClaveDadas()) || '{}'); }
+  catch (e) { return {}; }
+}
+function _sMarcaDada(dorsal, hora) {
+  try {
+    const m = _sDadas();
+    if (hora) m['d' + dorsal] = hora; else delete m['d' + dorsal];
+    localStorage.setItem(_sClaveDadas(), JSON.stringify(m));
+  } catch (e) {}
+}
+
+// Lo que está en la cola todavía no ha llegado a la mesa, pero para quien da
+// salidas ya está dado: no puede ver «pendiente» a quien acaba de soltar.
+function _sSalidaLocal(dorsal) {
+  const q = getOfflineQueue();
+  for (const it of q) {
+    if (_rutaDe(it) === 'salidas/d' + dorsal) {
+      const pl = it.payload || {};
+      return pl.deleted === true ? null : pl.hora;
+    }
+  }
+  return _sDadas()['d' + dorsal] || null;
+}
+
+function _sPilotos() {
+  const ps = (_salDatos && _salDatos.pilots) || [];
+  const lista = Array.isArray(ps) ? ps
+    : Object.keys(ps).sort((a, b) => Number(a) - Number(b)).map(k => ps[k]);
+  return lista.filter(p => p && !p.dns && !p.dsq && p.schedStart)
+    .map(p => ({
+      dorsal: p.dorsal, name: p.name || '', cat: p.cat || '',
+      sched: p.schedStart, zona: p.startZone || null,
+      salida: p.actualStart || _sSalidaLocal(p.dorsal) || null
+    }))
+    .sort((a, b) => (_sMinsDe(a.sched) - _sMinsDe(b.sched)) || (a.dorsal - b.dorsal));
+}
+
+function _sFicha(p, tarde) {
+  const mins = tarde ? Math.max(0, _sNowMin() - _sMinsDe(p.sched)) : 0;
+  return '<div class="pil' + (tarde ? ' tarde' : '') + '">' +
+    '<div class="dor">' + p.dorsal + '</div>' +
+    '<div class="ident"><div class="nom">' + _sEsc(_sBonito(p.name)) + '</div>' +
+      '<div class="sub">' + _sEsc(p.cat) + ' · ' + _sEsc(p.sched) +
+      (p.zona ? '<span class="zon">Z' + p.zona + '</span>' : '') +
+      (tarde ? ' · <span class="mins">' + mins + ' min tarde</span>' : '') +
+      '</div></div>' +
+    '<button class="bsal" onclick="darSalida(' + p.dorsal + ')">SALIÓ</button>' +
+    '</div>';
+}
+
+// La cuenta atrás se refresca cada segundo, pero las listas NO se vuelven a
+// pintar si no han cambiado. Reconstruir los botones cada segundo en un móvil
+// es la forma más fácil de que un toque se pierda: el dedo baja sobre un botón
+// que deja de existir a mitad del gesto.
+function pintaSalidaAhora() {
+  const ps = _sPilotos().filter(p => !p.salida);
+  const pendientes = ps.filter(p => _sMinsDe(p.sched) < _sNowMin());
+  const porSalir   = ps.filter(p => _sMinsDe(p.sched) >= _sNowMin());
+  const grupo = porSalir.length ? porSalir.filter(p => p.sched === porSalir[0].sched) : [];
+
+  const cAhora = document.getElementById('salAhora');
+  const lista  = document.getElementById('salLista');
+  const cuenta = document.getElementById('salCuenta');
+  if (!cAhora) return;
+  document.getElementById('salHora').textContent = grupo.length ? grupo[0].sched : '--:--';
+
+  const firma = JSON.stringify([
+    grupo.map(p => p.dorsal),
+    pendientes.map(p => [p.dorsal, Math.max(0, _sNowMin() - _sMinsDe(p.sched))]),
+    porSalir.slice(0, 14).map(p => p.dorsal)
+  ]);
+  const cambia = firma !== _salFirma;
+  _salFirma = firma;
+
+  if (!grupo.length) {
+    if (cambia) lista.innerHTML = '<div class="vacio">No queda nadie por salir.</div>';
+    cuenta.textContent = '—';
+    cAhora.classList.add('oculto');
+  } else {
+    cAhora.classList.remove('oculto');
+    if (cambia) lista.innerHTML = grupo.map(p => _sFicha(p, false)).join('');
+    const d = _sAhora();
+    const seg = (_sMinsDe(grupo[0].sched) * 60) -
+                (d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds());
+    cuenta.className = 'cuenta' + (seg <= 0 ? ' ya' : '');
+    cuenta.innerHTML = (seg <= 0 ? '¡AHORA!' : (Math.floor(seg / 60) + ':' + _sdos(seg % 60))) +
+      '<small>' + (seg <= 0 ? 'LE TOCA' : 'PARA SU HORA') + '</small>';
+  }
+
+  const cT = document.getElementById('salTardeCard');
+  document.getElementById('salNTarde').textContent = pendientes.length;
+  if (pendientes.length) {
+    cT.classList.remove('oculto');
+    if (cambia) document.getElementById('salListaTarde').innerHTML =
+      pendientes.map(p => _sFicha(p, true)).join('');
+  } else cT.classList.add('oculto');
+
+  const sig = porSalir.filter(p => !grupo.length || p.sched !== grupo[0].sched).slice(0, 12);
+  document.getElementById('salNProx').textContent = porSalir.length - grupo.length;
+  if (cambia) document.getElementById('salListaProx').innerHTML = sig.length
+    ? sig.map(p => '<div class="fila"><span class="fh">' + _sEsc(p.sched) + '</span>' +
+        '<span class="fd">' + p.dorsal + '</span>' +
+        '<span class="fn">' + _sEsc(_sBonito(p.name)) + '</span>' +
+        (p.zona ? '<span class="zon">Z' + p.zona + '</span>' : '') + '</div>').join('')
+    : '<div class="vacio">Nadie más en la lista.</div>';
+}
+
+function pintaSalidas() {
+  if (zone !== 0) return;
+  _salFirma = '';     // un dato nuevo de la mesa siempre repinta
+  pintaSalidaAhora();
+  const caja = document.getElementById('salBusca');
+  const q = ((caja && caja.value) || '').trim().toLowerCase();
+  const todos = _sPilotos().filter(p => !q ||
+      String(p.dorsal).includes(q) || p.name.toLowerCase().includes(q));
+  document.getElementById('salNTodos').textContent = todos.length;
+  document.getElementById('salListaTodos').innerHTML = todos.length ? todos.map(p => {
+    const est = p.salida
+      ? '<span class="est ok">✓ ' + _sEsc(String(p.salida).slice(0, 8)) + '</span>'
+      : (_sMinsDe(p.sched) < _sNowMin()
+          ? '<span class="est no">PENDIENTE</span>'
+          : '<span class="est esp">en espera</span>');
+    return '<div class="fila"><span class="fh">' + _sEsc(p.sched) + '</span>' +
+      '<span class="fd">' + p.dorsal + '</span>' +
+      '<span class="fn">' + _sEsc(_sBonito(p.name)) + '</span>' + est +
+      (p.salida ? '<button class="bund" onclick="deshacerSalida(' + p.dorsal + ')">↩</button>' : '') +
+      '</div>';
+  }).join('') : '<div class="vacio">Sin pilotos.</div>';
+}
+window.pintaSalidas = pintaSalidas;
+
+// ── Dar una salida ───────────────────────────────────────────────────────
+// Va por la cola de siempre: `salidas/d{dorsal}` acaba en
+// races/{raceId}/salidas/d{dorsal}.
+//
+// OJO con el orden, que aquí no es el de las puntuaciones. Una puntuación se
+// manda y sólo se encola si el servidor la RECHAZA. Una salida se encola
+// PRIMERO y se manda después. El motivo: sin cobertura, el SDK de Firebase no
+// rechaza nada — se guarda la escritura en memoria y la promesa se queda
+// pendiente—, así que por el camino del rechazo no se encolaría nada... y esa
+// escritura pendiente vive sólo en memoria: si el móvil recarga, desaparece.
+// Para una salida eso es un piloto sin hora y sin penalización, y nadie se
+// entera hasta el final. Encolando primero, lo peor que pasa es que se mande
+// dos veces, y mandarla dos veces no hace daño: misma clave, mismo contenido.
+function _sEnvia(dorsal, hora, borrar) {
+  const payload = borrar
+    ? { dorsal, deleted: true, source: 'salidas', ts: Date.now(), deviceId, hora: hora || '' }
+    : { dorsal, hora, source: 'salidas', ts: Date.now(), deviceId };
+  if (token) payload.token = token;
+  const n = _encola('salidas/d' + dorsal, payload, 'salida');
+  showToast(borrar ? '↩ Salida de #' + dorsal + ' deshecha'
+                   : '🏁 #' + dorsal + ' · ' + hora + (n > 1 ? ' (' + n + ' por enviar)' : ''));
+  flushOfflineQueue();
+}
+
+window.darSalida = function (dorsal) {
+  const p = _sPilotos().find(x => x.dorsal === dorsal);
+  if (!p || p.salida) return;
+  const hora = _sHhmmss(_sAhora());
+  const tarde = Math.max(0, _sNowMin() - _sMinsDe(p.sched));
+  if (tarde > 0) {
+    const pen = Math.min(tarde, 21);
+    const aviso = pen >= 21
+      ? '#' + dorsal + ' sale ' + tarde + ' min tarde.\n\nCon 21 minutos o más queda FUERA.\n\n¿Darle salida igualmente?'
+      : '#' + dorsal + ' sale ' + tarde + ' min tarde.\n\nSe le aplicarán +' + pen + ' puntos.\n\n¿Darle salida?';
+    if (!confirm(aviso)) return;
+  }
+  _sMarcaDada(dorsal, hora);
+  _sEnvia(dorsal, hora, false);
+  pintaSalidas();
+};
+
+window.deshacerSalida = function (dorsal) {
+  if (!confirm('¿Deshacer la salida de #' + dorsal + '?\n\nSe le quitará la hora y la penalización por retraso.')) return;
+  _sMarcaDada(dorsal, null);
+  _sEnvia(dorsal, null, true);
+  pintaSalidas();
+};
+
+// El reloj, grande y con segundos a propósito: la hora que se guarda es la de
+// ESTE móvil. Si va desfasado con el de la mesa, las penalizaciones por
+// retraso salen corridas, y teniéndolo delante se compara de un vistazo.
+setInterval(() => {
+  if (zone !== 0) return;
+  const el = document.getElementById('salReloj');
+  if (el) el.textContent = _sHhmmss(_sAhora());
+  pintaSalidaAhora();
+}, 1000);
+
 // ── Buscador ───────────────────────────────────────────────────────────────
 document.getElementById('searchInput').addEventListener('input', renderPilots);
 
 // Botón atrás de Android: cerrar modal en vez de salir de la app
 window.addEventListener('popstate', (e) => {
+  const v = document.getElementById('volcadoScreen');
+  if (v && v.style.display === 'flex') { window.cierraVolcado(); return; }
   const m = document.getElementById('scoreModal');
   if (m && m.style.display === 'block') {
     m.style.display = 'none';
